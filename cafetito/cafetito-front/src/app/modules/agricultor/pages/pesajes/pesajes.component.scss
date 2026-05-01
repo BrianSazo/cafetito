@@ -1,0 +1,9 @@
+@use '../../../../shared/styles/page' as *;
+.estado-badge { display:inline-block; padding:3px 10px; border-radius:99px; font-size:.7rem; font-weight:700; }
+.sin-cuenta { background:#f1f5f9; color:#475569; }
+.cuenta-creada { background:#dbeafe; color:#1d4ed8; }
+.cuenta-abierta { background:#dcfce7; color:#15803d; }
+.pesaje-iniciado { background:#fef9c3; color:#a16207; }
+.pesaje-finalizado { background:#ffedd5; color:#c2410c; }
+.cuenta-cerrada { background:#fee2e2; color:#b91c1c; }
+.cuenta-confirmada { background:#ede9fe; color:#6d28d9; }

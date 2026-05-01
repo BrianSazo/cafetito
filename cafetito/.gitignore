@@ -1,0 +1,15 @@
+# Ignorar dependencias de Angular
+**/node_modules/
+**/.angular/
+**/dist/
+
+# Ignorar archivos temporales de Spring Boot (Java)
+**/target/
+**/*.class
+
+# Ignorar archivos de configuración del IDE
+**/.idea/
+**/.vscode/
+
+# Otros archivos innecesarios
+.DS_Store

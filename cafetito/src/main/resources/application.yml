@@ -1,0 +1,28 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: cafetito
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/db_cafetito
+    username: postgres
+    password: 21122013
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+app:
+  jwt:
+    secret: cafetito_secret_key_2025_very_long_string_for_security
+    expiration: 86400000
+  cors:
+    allowed-origins: http://localhost:4200

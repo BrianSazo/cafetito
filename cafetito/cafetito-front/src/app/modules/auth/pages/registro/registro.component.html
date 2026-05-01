@@ -1,0 +1,84 @@
+<div class="login-wrapper">
+  <div class="login-card">
+    <div class="login-header">
+      <div class="logo">☕</div>
+      <h1 class="title">Cafetito</h1>
+      <p class="subtitle">Crear cuenta de agricultor</p>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate class="login-form">
+
+      <!-- Usuario -->
+      <div class="form-group">
+        <label for="username">Usuario <span class="req">*</span></label>
+        <input
+                type="text"
+                id="username"
+                name="username"
+                formControlName="username"
+                class="form-control"
+                [class.is-invalid]="isInvalid('username')"
+                placeholder="Mínimo 3 caracteres"
+                autocomplete="username" />
+        <div class="invalid-feedback" *ngIf="isInvalid('username')">Mínimo 3 caracteres</div>
+      </div>
+
+      <!-- Contraseña -->
+      <div class="form-group">
+        <label for="password">Contraseña <span class="req">*</span></label>
+        <div class="input-pass">
+          <input
+                  [type]="showPass ? 'text' : 'password'"
+                  id="password"
+                  name="password"
+                  formControlName="password"
+                  class="form-control"
+                  [class.is-invalid]="isInvalid('password')"
+                  placeholder="Mínimo 6 caracteres"
+                  autocomplete="new-password" />
+          <button type="button" class="btn-eye" (click)="togglePass()">{{ showPass ? '🙈' : '👁️' }}</button>
+        </div>
+        <div class="invalid-feedback" *ngIf="isInvalid('password')">Mínimo 6 caracteres</div>
+      </div>
+
+      <!-- NIT -->
+      <div class="form-group">
+        <label for="nitAgricultor">NIT del Agricultor <span class="req">*</span></label>
+        <input
+                type="text"
+                id="nitAgricultor"
+                name="nitAgricultor"
+                formControlName="nitAgricultor"
+                class="form-control"
+                [class.is-invalid]="isInvalid('nitAgricultor')"
+                placeholder="NIT sin guiones" />
+        <div class="invalid-feedback" *ngIf="isInvalid('nitAgricultor')">El NIT es requerido</div>
+      </div>
+
+      <!-- Nombre -->
+      <div class="form-group">
+        <label for="nombre">Nombre Completo <span class="req">*</span></label>
+        <input
+                type="text"
+                id="nombre"
+                name="nombre"
+                formControlName="nombre"
+                class="form-control"
+                [class.is-invalid]="isInvalid('nombre')"
+                placeholder="Nombre y apellido"
+                autocomplete="name" />
+        <div class="invalid-feedback" *ngIf="isInvalid('nombre')">El nombre es requerido</div>
+      </div>
+
+      <div class="alert-error" *ngIf="error">❌ {{ error }}</div>
+      <div class="alert-success" *ngIf="exito">✅ {{ exito }}</div>
+
+      <button type="submit" class="btn-acceder" [disabled]="loading">
+        {{ loading ? 'Creando...' : 'Crear cuenta' }}
+      </button>
+
+      <button type="button" class="btn-registro" (click)="regresar()">← Regresar al login</button>
+
+    </form>
+  </div>
+</div>

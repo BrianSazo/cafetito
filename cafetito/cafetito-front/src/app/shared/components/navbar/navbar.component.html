@@ -1,0 +1,12 @@
+<nav class="navbar">
+  <div class="navbar-brand">☕ Cafetito</div>
+  <div class="navbar-tabs">
+    <a *ngFor="let tab of tabs" [routerLink]="tab.ruta" class="nav-tab" [class.active]="isActive(tab.ruta)">{{ tab.label }}</a>
+  </div>
+  <div class="navbar-user">
+    <span class="user-name">{{ usuario?.nombre }}</span>
+    <span class="user-rol">{{ usuario?.rol }}</span>
+    <button class="btn-logout" (click)="cerrarSesion()">Cerrar sesión</button>
+  </div>
+</nav>
+<div class="page-content"><router-outlet></router-outlet></div>

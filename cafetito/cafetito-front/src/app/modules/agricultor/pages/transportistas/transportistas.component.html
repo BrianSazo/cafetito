@@ -1,0 +1,47 @@
+<div class="page-wrapper">
+  <div class="page-header">
+    <div><h2 class="page-title">👷 Transportistas</h2><p class="page-sub">Gestión de transportistas</p></div>
+    <button class="btn-primary" (click)="abrirForm()" [disabled]="mostrarForm">+ Crear Transportista</button>
+  </div>
+  <div class="alert-success" *ngIf="exito">✅ {{ exito }}</div>
+  <div class="form-card" *ngIf="mostrarForm">
+    <h3 class="form-title">Nuevo Transportista</h3>
+    <form [formGroup]="form" (ngSubmit)="crear()" novalidate>
+      <div class="form-grid">
+        <div class="form-group"><label>CUI <span class="req">*</span></label>
+          <input type="text" formControlName="cui" class="form-control" [class.is-invalid]="isInvalid('cui')" placeholder="13 dígitos sin guiones" maxlength="13" />
+          <div class="invalid-feedback" *ngIf="isInvalid('cui')">CUI debe contener 13 dígitos</div></div>
+        <div class="form-group"><label>Nombre Completo <span class="req">*</span></label>
+          <input type="text" formControlName="nombreCompleto" class="form-control" [class.is-invalid]="isInvalid('nombreCompleto')" placeholder="Nombre y apellido" />
+          <div class="invalid-feedback" *ngIf="isInvalid('nombreCompleto')">Debe colocar nombre y apellido</div></div>
+        <div class="form-group"><label>Fecha Nacimiento <span class="req">*</span></label>
+          <input type="date" formControlName="fechaNacimiento" class="form-control" [class.is-invalid]="isInvalid('fechaNacimiento')" />
+          <div class="invalid-feedback" *ngIf="isInvalid('fechaNacimiento')">Requerido</div></div>
+        <div class="form-group"><label>Tipo Licencia <span class="req">*</span></label>
+          <input type="text" formControlName="tipoLicencia" class="form-control" [class.is-invalid]="isInvalid('tipoLicencia')" placeholder="A, B, C..." />
+          <div class="invalid-feedback" *ngIf="isInvalid('tipoLicencia')">Requerido</div></div>
+        <div class="form-group"><label>Fecha Venc. Licencia <span class="req">*</span></label>
+          <input type="date" formControlName="fechaVencLicencia" class="form-control" [class.is-invalid]="isInvalid('fechaVencLicencia')" />
+          <div class="invalid-feedback" *ngIf="isInvalid('fechaVencLicencia')">Requerido</div></div>
+      </div>
+      <div class="alert-error" *ngIf="error">❌ {{ error }}</div>
+      <div class="form-actions">
+        <button type="button" class="btn-secondary" (click)="cancelar()">Cancelar</button>
+        <button type="submit" class="btn-primary" [disabled]="loadingCrear">{{ loadingCrear ? 'Creando...' : 'Crear' }}</button>
+      </div>
+    </form>
+  </div>
+  <div class="table-card">
+    <div class="loading" *ngIf="loadingTabla">Cargando...</div>
+    <table *ngIf="!loadingTabla">
+      <thead><tr><th>CUI</th><th>Nombre</th><th>Tipo Licencia</th><th>Disponible</th></tr></thead>
+      <tbody>
+        <tr *ngIf="transportistas.length === 0"><td colspan="4" class="empty-row">No existen registros</td></tr>
+        <tr *ngFor="let t of transportistas">
+          <td>{{ t.cui }}</td><td>{{ t.nombreCompleto }}</td><td>{{ t.tipoLicencia }}</td>
+          <td><span class="badge" [ngClass]="t.disponible ? 'badge-si' : 'badge-no'">{{ t.disponible ? 'Sí' : 'No' }}</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

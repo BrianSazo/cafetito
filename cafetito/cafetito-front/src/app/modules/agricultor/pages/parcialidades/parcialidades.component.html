@@ -1,0 +1,56 @@
+<div class="page-wrapper">
+  <div class="page-header">
+    <div>
+      <button class="btn-secondary" (click)="regresar()">← Regresar</button>
+      <h2 class="page-title" style="margin-top:8px">📦 Parcialidades — Pesaje #{{ idPesaje }}</h2>
+    </div>
+    <button class="btn-primary" (click)="abrirForm()" [disabled]="mostrarForm">+ Nueva Parcialidad</button>
+  </div>
+  <div class="alert-success" *ngIf="exito">✅ {{ exito }}</div>
+  <div class="form-card" *ngIf="mostrarForm">
+    <h3 class="form-title">Nueva Parcialidad</h3>
+    <form [formGroup]="form" (ngSubmit)="crear()" novalidate>
+      <div class="form-grid">
+        <div class="form-group"><label>Peso <span class="req">*</span></label>
+          <input type="number" formControlName="pesoEnviado" class="form-control" [class.is-invalid]="isInvalid('pesoEnviado')" placeholder="Mínimo 1" min="1" />
+          <div class="invalid-feedback" *ngIf="isInvalid('pesoEnviado')">El peso debe ser mayor a 0</div></div>
+        <div class="form-group"><label>Transporte <span class="req">*</span></label>
+          <select formControlName="idTransporte" class="form-control" [class.is-invalid]="isInvalid('idTransporte')">
+            <option value="" disabled selected>Seleccione un Transporte</option>
+            <option *ngFor="let t of transportes" [value]="t.idTransporte">{{ t.idTransporte }} — {{ t.marca }} {{ t.linea }}</option>
+          </select>
+          <div class="alert-info" *ngIf="transportes.length === 0">No existen transportes registrados</div>
+          <div class="invalid-feedback" *ngIf="isInvalid('idTransporte')">Requerido</div></div>
+        <div class="form-group"><label>Transportista <span class="req">*</span></label>
+          <select formControlName="idTransportista" class="form-control" [class.is-invalid]="isInvalid('idTransportista')">
+            <option [value]="null" disabled selected>Seleccione un Transportista</option>
+            <option *ngFor="let t of transportistas" [value]="t.idTransportista">{{ t.nombreCompleto }} — {{ t.cui }}</option>
+          </select>
+          <div class="alert-info" *ngIf="transportistas.length === 0">No existen transportistas registrados</div>
+          <div class="invalid-feedback" *ngIf="isInvalid('idTransportista')">Requerido</div></div>
+        <div class="form-group"><label>Tipo de Medida <span class="req">*</span></label>
+          <input type="text" formControlName="tipoMedida" class="form-control" [class.is-invalid]="isInvalid('tipoMedida')" placeholder="QQ, KG, LB..." />
+          <div class="invalid-feedback" *ngIf="isInvalid('tipoMedida')">Requerido</div></div>
+      </div>
+      <div class="alert-error" *ngIf="error">❌ {{ error }}</div>
+      <div class="form-actions">
+        <button type="button" class="btn-secondary" (click)="cancelar()">Cancelar</button>
+        <button type="submit" class="btn-primary" [disabled]="loadingCrear">{{ loadingCrear ? 'Creando...' : 'Crear' }}</button>
+      </div>
+    </form>
+  </div>
+  <div class="table-card">
+    <div class="loading" *ngIf="loadingTabla">Cargando...</div>
+    <table *ngIf="!loadingTabla">
+      <thead><tr><th>ID</th><th>Placa</th><th>Transportista</th><th>Peso</th><th>Medida</th><th>Fecha Recepción</th></tr></thead>
+      <tbody>
+        <tr *ngIf="parcialidades.length === 0"><td colspan="6" class="empty-row">No existen registros</td></tr>
+        <tr *ngFor="let p of parcialidades">
+          <td>{{ p.idParcialidad }}</td><td>{{ p.placaTransporte }}</td><td>{{ p.nombreTransportista }}</td>
+          <td>{{ p.pesoEnviado }}</td><td>{{ p.tipoMedida }}</td>
+          <td>{{ p.fechaRecepcionParcialidad ? (p.fechaRecepcionParcialidad | date:'dd/MM/yyyy') : 'Pendiente' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

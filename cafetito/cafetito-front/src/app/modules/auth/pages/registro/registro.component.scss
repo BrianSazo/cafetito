@@ -1,0 +1,24 @@
+$primary:#2d6a4f; $primary-dk:#1b4332; $accent:#52b788; $white:#fff; $border:#cbd5e1; $text:#1e293b; $muted:#64748b; $error:#dc3545; $radius:10px;
+.login-wrapper { min-height:100vh; background:linear-gradient(135deg,$primary-dk 0%,$primary 60%,$accent 100%); display:flex; align-items:center; justify-content:center; padding:24px; }
+.login-card { background:$white; border-radius:16px; padding:40px 36px; width:100%; max-width:420px; box-shadow:0 20px 60px rgba(0,0,0,.2); }
+.login-header { text-align:center; margin-bottom:32px; }
+.logo { font-size:3rem; margin-bottom:8px; }
+.title { font-size:1.8rem; font-weight:800; color:$primary-dk; margin:0; }
+.subtitle { font-size:.85rem; color:$muted; margin:4px 0 0; }
+.login-form { display:flex; flex-direction:column; gap:18px; }
+.form-group { display:flex; flex-direction:column; gap:6px; label { font-size:.82rem; font-weight:600; color:$text; } }
+.form-control { width:100%; padding:10px 14px; border:1.5px solid $border; border-radius:$radius; font-size:.9rem; color:$text; outline:none; }
+.form-control:focus { border-color:$primary; box-shadow:0 0 0 3px rgba(45,106,79,.15); }
+.form-control.is-invalid { border-color:$error; }
+.input-pass { position:relative; }
+.input-pass .form-control { padding-right:44px; }
+.btn-eye { position:absolute; right:10px; top:50%; transform:translateY(-50%); background:none; border:none; cursor:pointer; font-size:1rem; }
+.invalid-feedback { font-size:.75rem; color:$error; }
+.alert-error { background:#fff5f5; border:1px solid #fecaca; border-radius:$radius; padding:10px 14px; font-size:.82rem; color:$error; text-align:center; }
+.btn-acceder { width:100%; padding:12px; background:$primary; color:$white; border:none; border-radius:$radius; font-size:.95rem; font-weight:700; cursor:pointer; }
+.btn-acceder:hover:not(:disabled) { background:$primary-dk; }
+.btn-acceder:disabled { opacity:.7; cursor:not-allowed; }
+.btn-registro { width:100%; padding:10px; background:transparent; color:$primary; border:1.5px solid $primary; border-radius:$radius; font-size:.85rem; font-weight:600; cursor:pointer; }
+.btn-registro:hover { background:$primary; color:$white; }
+.alert-success { background:#d1fae5; border:1px solid #6ee7b7; border-radius:$radius; padding:10px 14px; font-size:.82rem; color:#065f46; text-align:center; }
+.req { color:$error; }

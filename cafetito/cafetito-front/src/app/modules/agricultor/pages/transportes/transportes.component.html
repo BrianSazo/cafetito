@@ -1,0 +1,54 @@
+<div class="page-wrapper">
+  <div class="page-header">
+    <div><h2 class="page-title">🚛 Transportes</h2><p class="page-sub">Gestión de transportes</p></div>
+    <button class="btn-primary" (click)="abrirForm()" [disabled]="mostrarForm">+ Crear Transporte</button>
+  </div>
+  <div class="alert-success" *ngIf="exito">✅ {{ exito }}</div>
+  <div class="form-card" *ngIf="mostrarForm">
+    <h3 class="form-title">Nuevo Transporte</h3>
+    <form [formGroup]="form" (ngSubmit)="crear()" novalidate>
+      <div class="form-grid">
+        <div class="form-group"><label>Tipo de Placa <span class="req">*</span></label>
+          <select formControlName="idTipoPlaca" class="form-control" [class.is-invalid]="isInvalid('idTipoPlaca')">
+            <option [value]="null" disabled selected>Seleccione</option>
+            <option *ngFor="let t of tipos" [value]="t.idTipoPlaca">{{ t.nombre }}</option>
+          </select>
+          <div class="invalid-feedback" *ngIf="isInvalid('idTipoPlaca')">Requerido</div></div>
+        <div class="form-group"><label>Placa <span class="req">*</span></label>
+          <input type="text" formControlName="placa" class="form-control" [class.is-invalid]="isInvalid('placa')" placeholder="ej: 123ABC" style="text-transform:uppercase" />
+          <div class="invalid-feedback" *ngIf="isInvalid('placa')">Formato incorrecto, ej: 000AAA</div></div>
+        <div class="form-group"><label>Marca <span class="req">*</span></label>
+          <input type="text" formControlName="marca" class="form-control" [class.is-invalid]="isInvalid('marca')" placeholder="Toyota, Ford..." />
+          <div class="invalid-feedback" *ngIf="isInvalid('marca')">Requerido</div></div>
+        <div class="form-group"><label>Color <span class="req">*</span></label>
+          <input type="text" formControlName="color" class="form-control" [class.is-invalid]="isInvalid('color')" placeholder="Blanco, Negro..." />
+          <div class="invalid-feedback" *ngIf="isInvalid('color')">Requerido</div></div>
+        <div class="form-group"><label>Línea <span class="req">*</span></label>
+          <input type="text" formControlName="linea" class="form-control" [class.is-invalid]="isInvalid('linea')" placeholder="Hilux, F-150..." />
+          <div class="invalid-feedback" *ngIf="isInvalid('linea')">Requerido</div></div>
+        <div class="form-group"><label>Modelo (año) <span class="req">*</span></label>
+          <input type="number" formControlName="modelo" class="form-control" [class.is-invalid]="isInvalid('modelo')" [min]="1980" [max]="anioActual" placeholder="ej: 2020" />
+          <div class="invalid-feedback" *ngIf="isInvalid('modelo')">Año entre 1980 y {{ anioActual }}</div></div>
+      </div>
+      <div class="alert-error" *ngIf="error">❌ {{ error }}</div>
+      <div class="form-actions">
+        <button type="button" class="btn-secondary" (click)="cancelar()">Cancelar</button>
+        <button type="submit" class="btn-primary" [disabled]="loadingCrear">{{ loadingCrear ? 'Creando...' : 'Crear' }}</button>
+      </div>
+    </form>
+  </div>
+  <div class="table-card">
+    <div class="loading" *ngIf="loadingTabla">Cargando...</div>
+    <table *ngIf="!loadingTabla">
+      <thead><tr><th>Placa</th><th>Tipo</th><th>Marca</th><th>Color</th><th>Línea</th><th>Modelo</th><th>Disponible</th></tr></thead>
+      <tbody>
+        <tr *ngIf="transportes.length === 0"><td colspan="7" class="empty-row">No existen registros</td></tr>
+        <tr *ngFor="let t of transportes">
+          <td><strong>{{ t.idTransporte }}</strong></td><td>{{ t.tipoPlaca }}</td><td>{{ t.marca }}</td>
+          <td>{{ t.color }}</td><td>{{ t.linea }}</td><td>{{ t.modelo }}</td>
+          <td><span class="badge" [ngClass]="t.disponible ? 'badge-si' : 'badge-no'">{{ t.disponible ? 'Sí' : 'No' }}</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

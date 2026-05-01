@@ -1,0 +1,10 @@
+$primary: #2d6a4f; $primary-dk: #1b4332; $accent: #52b788; $white: #fff;
+.navbar { display:flex; align-items:center; background:$primary-dk; padding:0 24px; height:56px; gap:24px; position:sticky; top:0; z-index:100; box-shadow:0 2px 8px rgba(0,0,0,.2); }
+.navbar-brand { font-size:1rem; font-weight:800; color:$white; white-space:nowrap; }
+.navbar-tabs { display:flex; gap:4px; flex:1; }
+.nav-tab { padding:8px 16px; border-radius:6px; font-size:.82rem; font-weight:600; color:rgba(255,255,255,.7); text-decoration:none; transition:all .2s; white-space:nowrap; &:hover { background:rgba(255,255,255,.1); color:$white; } &.active { background:$accent; color:$primary-dk; } }
+.navbar-user { display:flex; align-items:center; gap:12px; margin-left:auto; }
+.user-name { font-size:.82rem; font-weight:600; color:$white; }
+.user-rol { font-size:.7rem; color:$accent; background:rgba(255,255,255,.1); padding:2px 8px; border-radius:99px; }
+.btn-logout { padding:6px 14px; background:transparent; border:1.5px solid rgba(255,255,255,.4); border-radius:6px; color:rgba(255,255,255,.8); font-size:.78rem; font-weight:600; cursor:pointer; transition:all .2s; white-space:nowrap; &:hover { background:rgba(255,255,255,.1); border-color:$white; color:$white; } }
+.page-content { min-height:calc(100vh - 56px); background:#f0f4f1; }
